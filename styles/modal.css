@@ -1,0 +1,101 @@
+/* =====================================================
+   MODAL.CSS
+   Booking cost breakdown modal (listing.html).
+===================================================== */
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.modal[hidden] {
+  display: none;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.modal__panel {
+  position: relative;
+  z-index: 1;
+  width: min(440px, 90vw);
+  max-height: 85vh;
+  overflow-y: auto;
+  background: #ffffff;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-lg);
+  padding: 1.6rem;
+}
+
+.modal__panel:focus {
+  outline: none;
+}
+
+.modal__panel h2 {
+  font-size: 1.25rem;
+  margin-bottom: 1.3rem;
+  padding-right: 2rem;
+}
+
+.modal__close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: var(--color-bg-muted);
+  font-size: 0.95rem;
+  transition: background-color var(--transition-fast);
+}
+
+.modal__close:hover {
+  background: #ececec;
+}
+
+.modal__row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem 0;
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.95rem;
+}
+
+.modal__row--total {
+  border-bottom: none;
+  border-top: 2px solid var(--color-text);
+  font-weight: 700;
+  font-size: 1.05rem;
+  margin-top: 0.4rem;
+  padding-top: 1rem;
+}
+
+.modal__note {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5rem;
+  margin-top: 1.1rem;
+  font-size: 0.8rem;
+  color: var(--color-text-secondary);
+  line-height: 1.5;
+}
+
+.modal__note i {
+  margin-top: 0.15rem;
+}
+
+body.modal-open {
+  overflow: hidden;
+}

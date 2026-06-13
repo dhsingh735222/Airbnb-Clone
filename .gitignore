@@ -1,0 +1,8 @@
+# OS files
+.DS_Store
+
+# Editor
+.vscode/
+
+# Local env (real keys should never be committed)
+.env

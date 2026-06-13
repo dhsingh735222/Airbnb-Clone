@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Listing detail page for the Airbnb Clone — photos, host info, amenities, reviews, pricing, and map." />
+  <title>Listing · Airbnb Clone</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="assets/logos/airbnb-logo.svg" />
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome (icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" referrerpolicy="no-referrer" />
+
+  <!-- ============ STYLESHEETS ============ -->
+  <link rel="stylesheet" href="styles/main.css" />
+  <link rel="stylesheet" href="styles/navbar.css" />
+  <link rel="stylesheet" href="styles/cards.css" />
+  <link rel="stylesheet" href="styles/modal.css" />
+  <link rel="stylesheet" href="styles/map.css" />
+  <!-- responsive.css loads last so its media queries can override the section styles above -->
+  <link rel="stylesheet" href="styles/responsive.css" />
+</head>
+<body data-page="listing">
+
+  <!-- =====================================================
+       NAVBAR
+  ===================================================== -->
+  <nav class="navbar">
+    <a href="index.html" class="navbar__logo">
+      <img src="assets/logos/airbnb-logo.svg" alt="Airbnb Clone" />
+    </a>
+
+    <form id="search-form" class="navbar__search" role="search">
+      <i class="fa-solid fa-magnifying-glass navbar__search-icon"></i>
+      <input
+        type="text"
+        id="search-input"
+        class="navbar__search-input"
+        placeholder="Search destinations"
+        aria-label="Search destinations"
+        autocomplete="off"
+      />
+      <button type="submit" class="navbar__search-btn" aria-label="Search">
+        <i class="fa-solid fa-magnifying-glass"></i>
+      </button>
+    </form>
+
+    <div class="navbar__right">
+      <a href="#" class="navbar__host-link">Become a Host</a>
+      <button type="button" class="navbar__icon-btn" aria-label="Change language and region">
+        <i class="fa-solid fa-globe"></i>
+      </button>
+
+      <div class="navbar__profile">
+        <button id="profile-menu-toggle" class="navbar__profile-toggle" aria-haspopup="true" aria-label="Open user menu">
+          <i class="fa-solid fa-bars"></i>
+          <img
+            class="navbar__profile-img"
+            src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=64&h=64&q=80"
+            alt=""
+            width="28"
+            height="28"
+          />
+        </button>
+        <div id="profile-menu" class="navbar__profile-menu">
+          <a href="#" class="navbar__host-link-mobile">Become a Host</a>
+          <a href="#">Help Center</a>
+          <a href="#">Log in</a>
+          <a href="#">Sign up</a>
+          <hr />
+          <a href="#">Gift cards</a>
+          <a href="#">Refer a host</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- =====================================================
+       MAIN: LISTING DETAIL
+  ===================================================== -->
+  <main class="page listing-page container">
+    <a href="index.html" class="btn btn--link back-link"><i class="fa-solid fa-arrow-left"></i> Back to search</a>
+
+    <div class="listing-header">
+      <h1 id="listing-title">Loading listing…</h1>
+      <div class="listing-header__meta">
+        <span class="listing-rating">
+          <span class="js-rating-stars"></span>
+          <strong class="js-rating-value">0.00</strong>
+          ·
+          <span class="js-reviews-count">0 reviews</span>
+        </span>
+        <span id="listing-address" class="listing-address"></span>
+      </div>
+      <div id="listing-badges" class="listing-badges"></div>
+    </div>
+
+    <div id="gallery" class="gallery" aria-label="Photo gallery"></div>
+
+    <div class="listing-layout">
+      <div class="listing-main">
+        <p id="listing-meta" class="listing-meta">Loading details…</p>
+
+        <!-- Host -->
+        <section class="listing-section">
+          <h2>Meet your host</h2>
+          <div class="host-card">
+            <img id="host-thumbnail" class="host-card__avatar" src="" alt="" />
+            <div>
+              <p id="host-name" class="host-card__name">Host</p>
+              <p id="host-id" class="host-card__id">Host ID: —</p>
+              <p id="host-superhost" class="host-card__superhost" hidden>
+                <i class="fa-solid fa-medal"></i> Superhost
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Amenities -->
+        <section class="listing-section">
+          <h2>What this place offers</h2>
+          <ul id="amenities-list" class="amenities-list"></ul>
+        </section>
+
+        <!-- Reviews -->
+        <section class="listing-section">
+          <h2>
+            <i class="fa-solid fa-star"></i>
+            <span class="js-rating-value">0.00</span>
+            ·
+            <span class="js-reviews-count">0 reviews</span>
+          </h2>
+          <ul id="reviews-list" class="reviews-list"></ul>
+        </section>
+
+        <!-- Location / Map -->
+        <section class="listing-section">
+          <h2>Where you'll be</h2>
+          <p id="distance-info" class="distance-info"></p>
+          <div id="listing-map" class="map map--listing" aria-label="Approximate location map"></div>
+          <a id="directions-btn" class="btn btn--outline" href="#" target="_blank" rel="noopener" hidden>
+            <i class="fa-solid fa-diamond-turn-right"></i> Get Directions
+          </a>
+        </section>
+      </div>
+
+      <!-- Price summary -->
+      <aside class="listing-sidebar">
+        <div class="price-card">
+          <p class="price-card__rate">
+            <strong id="price-rate">$0</strong> <span>night</span>
+          </p>
+          <div class="price-card__rating">
+            <span class="js-rating-stars"></span>
+            <strong class="js-rating-value">0.00</strong>
+            ·
+            <span class="js-reviews-count">0 reviews</span>
+          </div>
+          <button type="button" id="view-price-details" class="btn btn--link">View price details</button>
+          <div class="price-card__row">
+            <span id="price-nights">—</span>
+            <strong id="price-total">$0</strong>
+          </div>
+          <button type="button" id="reserve-btn" class="btn btn--primary price-card__reserve">Reserve</button>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <!-- =====================================================
+       PRICE BREAKDOWN MODAL
+  ===================================================== -->
+  <div id="price-modal" class="modal" hidden>
+    <div class="modal__backdrop"></div>
+    <div class="modal__panel" role="dialog" aria-modal="true" aria-labelledby="price-modal-title" tabindex="-1">
+      <button type="button" class="modal__close" aria-label="Close price details">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <h2 id="price-modal-title">Price details</h2>
+
+      <div class="modal__row">
+        <span data-field="nights-label">—</span>
+        <span data-field="base">$0</span>
+      </div>
+      <div class="modal__row">
+        <span>Cleaning fee</span>
+        <span data-field="cleaning">$0</span>
+      </div>
+      <div class="modal__row">
+        <span>Airbnb service fee</span>
+        <span data-field="service">$0</span>
+      </div>
+      <div class="modal__row">
+        <span>Taxes</span>
+        <span data-field="taxes">$0</span>
+      </div>
+      <div class="modal__row modal__row--total">
+        <span>Total</span>
+        <span data-field="total">$0</span>
+      </div>
+
+      <p data-field="estimate-note" class="modal__note" hidden>
+        <i class="fa-solid fa-circle-info"></i>
+        This breakdown is estimated from the nightly rate — the API didn't return a detailed price breakdown for this listing.
+      </p>
+    </div>
+  </div>
+
+  <!-- ============ SCRIPTS ============ -->
+  <script src="js/config.js"></script>
+  <script src="js/mockData.js"></script>
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/modal.js"></script>
+  <script src="js/listings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

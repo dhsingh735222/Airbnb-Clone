@@ -1,0 +1,90 @@
+/* =====================================================
+   MAP.CSS
+   Google Maps containers, fallback preview, info windows.
+===================================================== */
+
+.map-section {
+  position: sticky;
+  top: calc(var(--navbar-height) + 1rem);
+  height: calc(100vh - var(--navbar-height) - 2rem);
+  min-height: 320px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--color-bg-muted);
+}
+
+.map {
+  width: 100%;
+  height: 100%;
+}
+
+.map--listing {
+  height: 320px;
+  border-radius: var(--radius-lg);
+  margin: 0.5rem 0;
+  overflow: hidden;
+}
+
+/* ---- Fallback shown when no Google Maps API key is configured ---- */
+
+.map-fallback {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  height: 100%;
+  padding: 2rem;
+  color: var(--color-text-secondary);
+}
+
+.map-fallback__icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.8rem;
+  color: var(--color-primary);
+}
+
+.map-fallback__title {
+  font-weight: 700;
+  color: var(--color-text);
+  margin-bottom: 0.4rem;
+}
+
+.map-fallback__hint {
+  font-size: 0.85rem;
+  max-width: 320px;
+  line-height: 1.5;
+}
+
+.map-fallback__hint code {
+  background: #ffffff;
+  padding: 0.1rem 0.35rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+}
+
+/* ---- Google Maps InfoWindow content (search map) ---- */
+
+.map-info {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 220px;
+  font-family: var(--font-primary);
+  font-size: 0.85rem;
+  line-height: 1.4;
+}
+
+.map-info__img {
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+/* ---- Mobile map/list toggle button (shown via responsive.css) ---- */
+
+.map-toggle {
+  display: none;
+}

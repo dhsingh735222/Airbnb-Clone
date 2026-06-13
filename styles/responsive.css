@@ -1,0 +1,156 @@
+/* =====================================================
+   RESPONSIVE.CSS
+   Breakpoints: Mobile (<=600px / <=380px), Tablet (<=900px),
+   Laptop (<=1200px). Loaded last so these rules win.
+===================================================== */
+
+/* ============ LAPTOP (<= 1200px) ============ */
+@media (max-width: 1200px) {
+  /* index.html: stack the grid above the map, hide the map by
+     default and reveal it via the "Show map" toggle instead. */
+  .search-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .map-toggle {
+    display: inline-flex;
+  }
+
+  .map-section {
+    display: none;
+    position: static;
+    height: 60vh;
+    margin-top: 1rem;
+  }
+
+  body.show-map .map-section {
+    display: block;
+  }
+
+  body.show-map .results-grid {
+    display: none;
+  }
+
+  /* listing.html: single column, price card no longer sticky */
+  .listing-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .price-card {
+    position: static;
+  }
+
+  .listing-sidebar {
+    max-width: 420px;
+  }
+}
+
+/* ============ TABLET (<= 900px) ============ */
+@media (max-width: 900px) {
+  .navbar__host-link {
+    display: none;
+  }
+
+  .navbar__profile-menu .navbar__host-link-mobile {
+    display: block;
+  }
+
+  .results-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  }
+
+  .amenities-list,
+  .reviews-list {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery {
+    height: 320px;
+  }
+
+  .listing-sidebar {
+    max-width: none;
+  }
+}
+
+/* ============ MOBILE (<= 600px) ============ */
+@media (max-width: 600px) {
+  :root {
+    --navbar-height: 64px;
+  }
+
+  .navbar {
+    gap: 0.6rem;
+    padding: 0 4%;
+  }
+
+  .navbar__search {
+    max-width: none;
+    padding: 0.4rem 0.4rem 0.4rem 0.9rem;
+  }
+
+  .navbar__search-input {
+    font-size: 0.85rem;
+  }
+
+  .navbar__icon-btn {
+    display: none;
+  }
+
+  .results-header {
+    flex-wrap: wrap;
+    gap: 0.6rem;
+  }
+
+  .results-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 1.2rem 0.7rem;
+  }
+
+  .card__amenities {
+    display: none;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+    grid-template-rows: repeat(4, 160px);
+    height: auto;
+  }
+
+  .gallery__img--main {
+    grid-row: auto;
+    grid-column: auto;
+  }
+
+  .listing-header h1 {
+    font-size: 1.35rem;
+  }
+
+  .listing-layout {
+    padding-bottom: 2.5rem;
+  }
+
+  .price-card {
+    padding: 1.2rem;
+  }
+}
+
+/* ============ SMALL MOBILE (<= 380px) ============ */
+@media (max-width: 380px) {
+  .navbar__logo img {
+    height: 26px;
+  }
+
+  .navbar__search-btn {
+    width: 32px;
+    height: 32px;
+  }
+
+  .card__title {
+    font-size: 0.88rem;
+  }
+
+  .results-heading {
+    font-size: 1.1rem;
+  }
+}

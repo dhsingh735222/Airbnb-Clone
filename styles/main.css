@@ -1,0 +1,582 @@
+/* =====================================================
+   MAIN.CSS
+   CSS variables, modern reset, typography, layout
+   containers, buttons, badges, banners, skeleton/toast,
+   footer, and the listing-detail page layout.
+===================================================== */
+
+:root {
+  /* ---- Colors ---- */
+  --color-primary: #ff385c;
+  --color-primary-dark: #d70466;
+  --color-text: #222222;
+  --color-text-secondary: #717171;
+  --color-border: #dddddd;
+  --color-bg: #ffffff;
+  --color-bg-muted: #f7f7f7;
+
+  /* ---- Typography ---- */
+  --font-primary: "Inter", Helvetica, Arial, sans-serif;
+
+  /* ---- Radii & shadows ---- */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.08);
+  --shadow-md: 0 6px 16px rgba(0, 0, 0, 0.12);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.18);
+
+  /* ---- Layout ---- */
+  --navbar-height: 80px;
+  --container-max: 1440px;
+  --section-gap: 4%;
+
+  /* ---- Transitions ---- */
+  --transition-fast: 0.15s ease;
+  --transition-medium: 0.3s ease;
+}
+
+/* =====================================================
+   MODERN CSS RESET
+===================================================== */
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: var(--font-primary);
+  font-weight: 400;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+img,
+picture,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+button,
+input {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+/* =====================================================
+   LAYOUT
+===================================================== */
+
+.container {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 var(--section-gap);
+}
+
+.page {
+  padding-top: 1.5rem;
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.7rem 1.3rem;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border: 1px solid transparent;
+  transition: background-color var(--transition-fast), border-color var(--transition-fast),
+    color var(--transition-fast), transform var(--transition-fast);
+}
+
+.btn--primary {
+  background: var(--color-primary);
+  color: #ffffff;
+}
+
+.btn--primary:hover {
+  background: var(--color-primary-dark);
+}
+
+.btn--outline {
+  background: #ffffff;
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+.btn--outline:hover {
+  border-color: var(--color-text);
+}
+
+.btn--link {
+  background: none;
+  border: none;
+  padding: 0;
+  text-decoration: underline;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+/* =====================================================
+   BADGES (Superhost / Rare find)
+===================================================== */
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.3rem 0.65rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.badge--superhost {
+  background: #ffffff;
+  color: var(--color-text);
+  box-shadow: var(--shadow-sm);
+}
+
+.badge--superhost i {
+  color: var(--color-primary);
+}
+
+.badge--rarefind {
+  background: #222222;
+  color: #ffffff;
+}
+
+/* =====================================================
+   STATUS BANNERS (info / error / empty states)
+===================================================== */
+
+.banner {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.9rem 1.2rem;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  margin: 1rem 0;
+}
+
+.banner--info {
+  background: #f1f8ff;
+  color: #0a4a8f;
+}
+
+.banner--error {
+  background: #fff1f0;
+  color: #c13515;
+}
+
+.banner i {
+  font-size: 1rem;
+}
+
+/* =====================================================
+   SKELETON LOADERS
+===================================================== */
+
+.skeleton {
+  background: linear-gradient(90deg, #ececec 25%, #f5f5f5 37%, #ececec 63%);
+  background-size: 400% 100%;
+  animation: shimmer 1.4s ease infinite;
+  border-radius: var(--radius-sm);
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0 50%;
+  }
+}
+
+.skeleton-line {
+  height: 0.85rem;
+  margin-top: 0.6rem;
+  border-radius: 4px;
+}
+
+.skeleton-line--title {
+  width: 75%;
+  height: 1rem;
+}
+
+.skeleton-line--short {
+  width: 45%;
+}
+
+/* =====================================================
+   TOAST
+===================================================== */
+
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 16px);
+  background: #222222;
+  color: #ffffff;
+  padding: 0.8rem 1.4rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--transition-medium), transform var(--transition-medium);
+  z-index: 4000;
+  box-shadow: var(--shadow-md);
+}
+
+.toast.is-visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* =====================================================
+   FOOTER
+===================================================== */
+
+.footer {
+  border-top: 1px solid var(--color-border);
+  margin-top: 3rem;
+  padding: 1.5rem var(--section-gap);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+}
+
+.footer__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.2rem;
+}
+
+.footer__links a {
+  transition: color var(--transition-fast);
+}
+
+.footer__links a:hover {
+  color: var(--color-text);
+  text-decoration: underline;
+}
+
+/* =====================================================
+   LISTING DETAIL PAGE (listing.html)
+===================================================== */
+
+.listing-page {
+  padding-bottom: 2rem;
+}
+
+.back-link {
+  margin-top: 1rem;
+}
+
+/* ---- Photo gallery ---- */
+
+.gallery {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  grid-template-rows: repeat(3, 1fr);
+  gap: 8px;
+  height: 480px;
+  margin-top: 1.2rem;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+.gallery__img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  object-fit: cover;
+}
+
+.gallery__img--main {
+  grid-column: 1;
+  grid-row: 1 / -1;
+}
+
+.listing-header {
+  margin-top: 1rem;
+}
+
+.listing-header h1 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.listing-header__meta {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  flex-wrap: wrap;
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+}
+
+.listing-rating {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-text);
+}
+
+.listing-rating i {
+  font-size: 0.8rem;
+  color: var(--color-text);
+}
+
+.listing-address {
+  text-decoration: underline;
+}
+
+.listing-badges {
+  display: flex;
+  gap: 0.6rem;
+  margin-top: 0.7rem;
+}
+
+.listing-meta {
+  font-size: 1.05rem;
+  color: var(--color-text);
+  padding-bottom: 1.4rem;
+  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 1.5rem;
+}
+
+.listing-layout {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 2.5rem;
+  padding-bottom: 4rem;
+  align-items: start;
+}
+
+.listing-section {
+  padding: 1.8rem 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.listing-section:last-child {
+  border-bottom: none;
+}
+
+.listing-section h2 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+/* ---- Host card ---- */
+
+.host-card {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.2rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+}
+
+.host-card__avatar {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+
+.host-card__name {
+  font-weight: 700;
+}
+
+.host-card__id {
+  font-size: 0.85rem;
+  color: var(--color-text-secondary);
+  margin-top: 0.15rem;
+}
+
+.host-card__superhost {
+  margin-top: 0.4rem;
+  font-size: 0.85rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.host-card__superhost i {
+  color: var(--color-primary);
+}
+
+/* ---- Amenities ---- */
+
+.amenities-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.9rem 1.5rem;
+}
+
+.amenities-list li {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  font-size: 0.95rem;
+}
+
+.amenities-list li i {
+  width: 20px;
+  text-align: center;
+  color: var(--color-text-secondary);
+}
+
+/* ---- Reviews ---- */
+
+.reviews-list {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+
+.review__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.2rem;
+}
+
+.review__date {
+  color: var(--color-text-secondary);
+  font-size: 0.85rem;
+  white-space: nowrap;
+}
+
+.review__stars {
+  font-size: 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.review__comment {
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: var(--color-text);
+}
+
+/* ---- Location / distance ---- */
+
+.distance-info {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+  color: var(--color-text-secondary);
+  margin-bottom: 1rem;
+}
+
+#directions-btn {
+  margin-top: 1rem;
+}
+
+/* ---- Price summary card ---- */
+
+.price-card {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem;
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: calc(var(--navbar-height) + 1.5rem);
+}
+
+.price-card__rate {
+  font-size: 1.3rem;
+  margin-bottom: 0.9rem;
+}
+
+.price-card__rate span {
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--color-text-secondary);
+}
+
+.price-card__rating {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.9rem;
+  margin-bottom: 1.1rem;
+  padding-bottom: 1.1rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.price-card__rating i {
+  font-size: 0.8rem;
+}
+
+.price-card .btn--link {
+  display: inline-block;
+  margin-bottom: 1rem;
+  font-size: 0.9rem;
+}
+
+.price-card__row {
+  display: flex;
+  justify-content: space-between;
+  font-weight: 700;
+  padding: 1rem 0;
+  border-top: 1px solid var(--color-border);
+  margin-bottom: 1.1rem;
+}
+
+.price-card__reserve {
+  width: 100%;
+  padding: 0.9rem;
+  font-size: 1rem;
+}
